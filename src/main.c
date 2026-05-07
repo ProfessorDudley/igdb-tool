@@ -225,10 +225,16 @@ int main(int argc, char *argv[])
 	cJSON *completely =
 		cJSON_GetObjectItemCaseSensitive(root->child, "completely");
 
-	printf("Time to beat agreggated from %d submissions:\n", count->valueint);
-	printf("Hastily:	%d hours\n", hastily->valueint / 3600);
-	printf("Normally:	%d hours\n", normally->valueint / 3600);
-	printf("Completely:	%d hours\n", completely->valueint / 3600);
+	if (count)
+		printf("Time to beat agreggated from %d submissions:\n", count->valueint);
+	else
+		printf("No times found");
+	if (hastily)
+		printf("Hastily:	%d hours\n", hastily->valueint / 3600);
+	if (normally)
+		printf("Normally:	%d hours\n", normally->valueint / 3600);
+	if (completely)
+		printf("Completely:	%d hours\n", completely->valueint / 3600);
 
 
 
