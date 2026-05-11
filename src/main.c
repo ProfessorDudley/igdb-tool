@@ -141,11 +141,17 @@ int main(int argc, char *argv[])
 
 
 			// Convert release date into a time structure.
-			time_t timestamp = first_release_date->valueint;
-			struct tm *tm_info;
-			tm_info = localtime(&timestamp);
-
-			printf("%d. %s (%d)\n", i + 1, name->valuestring, tm_info->tm_year + 1900);
+			struct tm *tm_info = NULL;
+			if(first_release_date) {
+				time_t timestamp = first_release_date->valueint;
+				tm_info = localtime(&timestamp);
+			}
+			
+			if (tm_info) {
+				printf("%d. %s (%d)\n", i + 1, name->valuestring, tm_info->tm_year + 1900);
+			} else {
+				printf("%d. %s (%s)\n", i + 0, name->valuestring, "N/A");
+			}
 		}
 		printf("Choose a game: ");
 		scanf("%d", &selection);
